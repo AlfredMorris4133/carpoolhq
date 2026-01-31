@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarpoolHQ - Safe, Simple Carpool Coordination</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Sign In View -->
+    <div id="signin-view" class="signin-view">
+        <div class="signin-container">
+            <div class="signin-header">
+                <svg class="signin-logo" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" fill="#4F46E5"/>
+                    <path d="M18 24L22 28L30 20" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>CarpoolHQ</h1>
+                <p>Safe, simple carpool coordination for your community</p>
+            </div>
+            <div class="signin-options">
+                <button class="signin-btn signin-btn-primary" onclick="app.signIn('admin')">
+                    <span class="signin-btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 10C12.21 10 14 8.21 14 6C14 3.79 12.21 2 10 2C7.79 2 6 3.79 6 6C6 8.21 7.79 10 10 10ZM10 12C7.33 12 2 13.34 2 16V18H18V16C18 13.34 12.67 12 10 12Z" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <div class="signin-btn-content">
+                        <div class="signin-btn-title">Continue as Admin</div>
+                        <div class="signin-btn-subtitle">Full management access</div>
+                    </div>
+                </button>
+                <button class="signin-btn" onclick="app.signIn('parent')">
+                    <span class="signin-btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 10C12.21 10 14 8.21 14 6C14 3.79 12.21 2 10 2C7.79 2 6 3.79 6 6C6 8.21 7.79 10 10 10ZM10 12C7.33 12 2 13.34 2 16V18H18V16C18 13.34 12.67 12 10 12Z" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <div class="signin-btn-content">
+                        <div class="signin-btn-title">Continue as Parent</div>
+                        <div class="signin-btn-subtitle">View and manage your carpools</div>
+                    </div>
+                </button>
+            </div>
+            <div class="signin-footer">
+                <p>Demo mode &bull; No real authentication required</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="mobile-menu-btn" onclick="app.toggleSidebar()" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="mobile-header-title">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" fill="#4F46E5"/>
+                    <path d="M18 24L22 28L30 20" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>CarpoolHQ</span>
+            </div>
+            <button class="mobile-notifications-btn" onclick="app.showView('requests')" aria-label="Notifications">
+                <svg width="24" height="24" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2C8.34315 2 7 3.34315 7 5V5.5C7 7.70914 5.70914 9 3.5 9C3.22386 9 3 9.22386 3 9.5V10.5C3 10.7761 3.22386 11 3.5 11H16.5C16.7761 11 17 10.7761 17 10.5V9.5C17 9.22386 16.7761 9 16.5 9C14.2909 9 13 7.70914 13 5.5V5C13 3.34315 11.6569 2 10 2Z" fill="currentColor"/>
+                    <path d="M8 14C8 15.1046 8.89543 16 10 16C11.1046 16 12 15.1046 12 14H8Z" fill="currentColor"/>
+                </svg>
+                <span class="mobile-badge" id="mobile-alerts-badge" style="display: none;">0</span>
+            </button>
+        </header>
+
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay" onclick="app.closeSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <svg class="sidebar-logo" width="32" height="32" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" fill="#4F46E5"/>
+                    <path d="M18 24L22 28L30 20" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sidebar-title">CarpoolHQ</span>
+                <button class="sidebar-close-btn" onclick="app.closeSidebar()" aria-label="Close menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 4C3 3.44772 3.44772 3 4 3H8C8.55228 3 9 3.44772 9 4V8C9 8.55228 8.55228 9 8 9H4C3.44772 9 3 8.55228 3 8V4Z" fill="currentColor"/>
+                        <path d="M11 4C11 3.44772 11.4477 3 12 3H16C16.5523 3 17 3.44772 17 4V8C17 8.55228 16.5523 9 16 9H12C11.4477 9 11 8.55228 11 8V4Z" fill="currentColor"/>
+                        <path d="M3 12C3 11.4477 3.44772 11 4 11H8C8.55228 11 9 11.4477 9 12V16C9 16.5523 8.55228 17 8 17H4C3.44772 17 3 16.5523 3 16V12Z" fill="currentColor"/>
+                        <path d="M11 12C11 11.4477 11.4477 11 12 11H16C16.5523 11 17 11.4477 17 12V16C17 16.5523 16.5523 17 16 17H12C11.4477 17 11 16.5523 11 16V12Z" fill="currentColor"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#carpools" class="nav-item" data-view="carpools">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 4C2.89543 4 2 4.89543 2 6V8H18V6C18 4.89543 17.1046 4 16 4H4Z" fill="currentColor"/>
+                        <path d="M18 10H2V14C2 15.1046 2.89543 16 4 16H16C17.1046 16 18 15.1046 18 14V10Z" fill="currentColor"/>
+                    </svg>
+                    <span>Carpools</span>
+                </a>
+                <a href="#schedule" class="nav-item" data-view="schedule">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M6 2C5.44772 2 5 2.44772 5 3V4H4C2.89543 4 2 4.89543 2 6V16C2 17.1046 2.89543 18 4 18H16C17.1046 18 18 17.1046 18 16V6C18 4.89543 17.1046 4 16 4H15V3C15 2.44772 14.5523 2 14 2C13.4477 2 13 2.44772 13 3V4H7V3C7 2.44772 6.55228 2 6 2ZM6 7C5.44772 7 5 7.44772 5 8C5 8.55228 5.44772 9 6 9H14C14.5523 9 15 8.55228 15 8C15 7.44772 14.5523 7 14 7H6Z" fill="currentColor"/>
+                    </svg>
+                    <span>Schedule</span>
+                </a>
+                <a href="#requests" class="nav-item" data-view="requests">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M18 10C18 14.4183 14.4183 18 10 18C5.58172 18 2 14.4183 2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10Z" fill="currentColor" opacity="0.2"/>
+                        <path d="M10 6V10L13 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Requests</span>
+                </a>
+                <a href="#messages" class="nav-item" data-view="messages">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 5C2 3.89543 2.89543 3 4 3H16C17.1046 3 18 3.89543 18 5V13C18 14.1046 17.1046 15 16 15H7L3 18V5Z" fill="currentColor"/>
+                    </svg>
+                    <span>Messages</span>
+                    <span class="nav-badge" id="messages-badge" style="display: none;">0</span>
+                </a>
+                <a href="#admin" class="nav-item" data-view="admin" id="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C8.34315 2 7 3.34315 7 5C7 6.65685 8.34315 8 10 8C11.6569 8 13 6.65685 13 5C13 3.34315 11.6569 2 10 2ZM5 12C5 10.3431 6.34315 9 8 9H12C13.6569 9 15 10.3431 15 12V16H5V12Z" fill="currentColor"/>
+                        <circle cx="16" cy="4" r="2" fill="#F59E0B"/>
+                    </svg>
+                    <span>Admin &amp; Safety</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="group-switcher">
+                    <div class="group-switcher-current">
+                        <div class="group-switcher-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 8C9.65685 8 11 6.65685 11 5C11 3.34315 9.65685 2 8 2C6.34315 2 5 3.34315 5 5C5 6.65685 6.34315 8 8 8Z" fill="currentColor"/>
+                                <path d="M3 14C3 11.7909 4.79086 10 7 10H9C11.2091 10 13 11.7909 13 14H3Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="group-switcher-info">
+                            <div class="group-switcher-name">Springfield Parent Carpool</div>
+                            <div class="group-switcher-meta">6 parents &bull; 7 kids</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="signout-btn" onclick="app.signOut()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 17L21 12L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar (Desktop) -->
+            <header class="topbar">
+                <div class="topbar-search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4ZM2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8C14 9.29583 13.5892 10.4957 12.8907 11.4765L17.7071 16.2929C18.0976 16.6834 18.0976 17.3166 17.7071 17.7071C17.3166 18.0976 16.6834 18.0976 16.2929 17.7071L11.4765 12.8907C10.4957 13.5892 9.29583 14 8 14C4.68629 14 2 11.3137 2 8Z" fill="currentColor"/>
+                    </svg>
+                    <input type="text" placeholder="Search carpools, members, or messages..." id="topbar-search">
+                    <div class="search-results" id="search-results"></div>
+                </div>
+                <div class="topbar-actions">
+                    <button class="topbar-btn" onclick="app.showView('requests')" title="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2C8.34315 2 7 3.34315 7 5V5.5C7 7.70914 5.70914 9 3.5 9C3.22386 9 3 9.22386 3 9.5V10.5C3 10.7761 3.22386 11 3.5 11H16.5C16.7761 11 17 10.7761 17 10.5V9.5C17 9.22386 16.7761 9 16.5 9C14.2909 9 13 7.70914 13 5.5V5C13 3.34315 11.6569 2 10 2Z" fill="currentColor"/>
+                            <path d="M8 14C8 15.1046 8.89543 16 10 16C11.1046 16 12 15.1046 12 14H8Z" fill="currentColor"/>
+                        </svg>
+                        <span class="topbar-badge" id="alerts-badge" style="display: none;">0</span>
+                    </button>
+                    <div class="topbar-divider"></div>
+                    <div class="topbar-user" onclick="app.toggleUserMenu()">
+                        <div class="topbar-user-avatar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" fill="#E0E7FF"/>
+                                <path d="M12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12Z" fill="#4F46E5"/>
+                                <path d="M6 18C6 15.7909 7.79086 14 10 14H14C16.2091 14 18 15.7909 18 18H6Z" fill="#4F46E5"/>
+                            </svg>
+                        </div>
+                        <div class="topbar-user-info">
+                            <div class="topbar-user-name" id="user-name">Loading...</div>
+                            <div class="topbar-user-role" id="user-role">Loading...</div>
+                        </div>
+                        <svg class="topbar-user-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <!-- User dropdown menu -->
+                        <div class="user-menu" id="user-menu">
+                            <button class="user-menu-item" onclick="app.signOut()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 17L21 12L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>Sign Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- View Container -->
+            <div id="view-container" class="view-container">
+                <!-- Views will be dynamically rendered here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
